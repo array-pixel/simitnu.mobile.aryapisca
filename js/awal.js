@@ -1,1 +1,0 @@
-document.addEventListener('DOMContentLoaded',function(){var k=document.getElementById('skip'),m=document.getElementById('main');if(k&&m)k.onclick=function(){m.focus()}});var ROLE=null;try{sessionStorage.clear()}catch(e){}
