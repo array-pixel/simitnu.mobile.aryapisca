@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<title>SIMITNU Mobile · Simulasi UI</title>
+<meta name="claude:search" content="Prototipe interaktif SIMITNU ITS NU Pekalongan: satu aplikasi dengan layar login pilihan peran Mahasiswa atau Dosen. Mahasiswa punya Beranda berurutan Primary, Secondary, Tertiary, Jadwal, Scan Absen, KRS, Lainnya, serta halaman Catatan Desain dan Uji dengan Blur Test, skala abu-abu, First-Click dan Five-Second Test. Dosen punya jadwal mengajar, QR absen dan rekap kehadiran. Mirip portal akademik kampus.">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/error-handler.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/awal.js"></script>
+
+</head>
+<body>
+<button type="button" class="skip" id="skip">Lewati ke konten utama</button>
+<div id="authroot"><form class="lg" id="lgf" autocomplete="off"><div class="hero" style="padding:28px var(--sp-5) var(--sp-5);border-radius:0 0 24px 24px;text-align:left"><div style="font-size:var(--text-body);color:var(--lime);font-weight:700;letter-spacing:1.5px">ITS NU PEKALONGAN</div><div style="font-size:var(--text-display);font-weight:800;margin-top:var(--sp-1)">SIMITNU MOBILE</div><div style="font-size:var(--text-body);margin-top:var(--sp-1);opacity:.9">Masuk untuk melanjutkan</div></div><div style="padding:0 var(--sp-5)"><div style="font-size:var(--text-body);color:var(--color-text-secondary);margin-top:var(--sp-4)">Masuk sebagai</div><div style="display:flex;gap:var(--sp-2);margin-top:var(--sp-2)"><label style="position:relative;flex:1"><input type="radio" class="evx" name="lr" value="mahasiswa" checked><span class="evw" style="justify-content:center">Mahasiswa</span></label><label style="position:relative;flex:1"><input type="radio" class="evx" name="lr" value="dosen"><span class="evw" style="justify-content:center">Dosen</span></label></div><label class="fl"><span id="lidl">NIM</span><input class="t" id="lid" value="" inputmode="numeric" placeholder="Masukkan NIM"></label><label class="fl" id="lpwl">Kata sandi<input class="t" id="lpw" type="password" value="" placeholder="Masukkan kata sandi" autocomplete="current-password"></label><div style="display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-3)"><canvas id="capc" width="160" height="48" role="img" aria-label="Kode captcha 4 digit" style="border-radius:8px"></canvas><button type="button" class="det" id="capr" style="border:0;cursor:pointer">Ganti kode</button></div><label class="fl">Kode captcha<input class="t" id="capi" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Masukkan 4 digit"></label><p id="lerr" role="alert" style="font-size:var(--text-body);font-weight:700;color:var(--color-feedback-error);min-height:20px;margin:var(--sp-2) 0 0"></p><button class="cta" type="submit" style="margin-top:var(--sp-2)">Masuk</button></div><footer style="margin-top:auto;padding:24px 16px;text-align:center;font-size:13px;line-height:1.7;color:var(--color-text-secondary)">© 2026 ITSNU Pekalongan.<br>Powered by <b style="color:var(--color-text-primary,inherit)">Arya dan Piscabrian</b></footer></form></div>
+<noscript><div style="margin:var(--sp-5) var(--sp-4);padding:var(--sp-4);border:2px solid var(--color-accent);border-radius:var(--r-md);font:15px/22px -apple-system,Arial,sans-serif;color:#0F1F1D;background:#FFF3CC"><b>JavaScript tidak berjalan.</b><br>Aplikasi ini perlu JavaScript. Jika file dibuka dari pratinjau File, WhatsApp, atau Quick Look, buka lewat Safari atau Chrome: ketuk ikon bagikan, pilih Buka di Safari, atau buka dari alamat HTTPS.</div></noscript>
+
+<div class="app">
+<main class="main" id="main" tabindex="-1">
+
+<section class="view" id="v-beranda" style="padding-bottom:84px">
+ <h1 class="sr">Beranda SIMITNU Mahasiswa</h1>
+ <div class="hero" style="padding:var(--sp-2) var(--sp-4);display:flex;align-items:center;gap:var(--sp-3)">
+  <div id="avb" style="width:44px;height:44px;border-radius:22px;background:#fff;color:var(--brand);font-size:var(--text-body);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;border:2px solid #fff">MA</div>
+  <a href="#profil" style="flex:1;min-width:0"><div id="hnm" style="font-size:var(--text-title);font-weight:700">Muhammad Arya</div><div id="hni" style="font-size:var(--text-label);margin-top:2px">101260006 · S1 Teknologi Informasi</div><span class="chip" style="background:rgba(0,0,0,.22);color:#fff;border:1px solid rgba(255,255,255,.55);margin-top:var(--sp-1)">Status: Aktif</span></a>
+  <a href="#pengumuman" aria-label="Pengumuman, 2 info baru" style="position:relative;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center"><span class="ico" data-i="bell"></span><span style="position:absolute;top:6px;right:6px;min-width:20px;height:20px;border-radius:var(--r-sm);background:var(--color-accent);color:var(--color-on-accent);font-size:var(--text-label);font-weight:700;display:flex;align-items:center;justify-content:center">2</span></a>
+ </div>
+ <!-- PRIMARY: jadwal hari ini, jam dan ruang -->
+ <div class="card m-grp" id="jhi" style="padding:var(--sp-4)"></div>
+ <!-- SECONDARY: pengumuman, layanan, her-registrasi -->
+ <a href="#pengumuman" class="card m-grp" style="display:flex;align-items:center;gap:var(--sp-3);min-height:56px;padding:var(--sp-3) var(--sp-4)"><span class="chip" style="background:var(--color-accent);color:var(--color-on-accent)">INFO</span><span style="flex:1;font-size:var(--text-body);font-weight:600">2 pengumuman akademik baru</span><span class="ico" data-i="chev" style="color:var(--color-text-secondary)"></span></a>
+ <div class="m-grp"><h2 style="font-size:var(--text-title);font-weight:700;margin:0 0 var(--sp-3)">Menu Cepat</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4) var(--sp-1)">
+   <a class="tile" href="#khs"><span class="b" data-i="award"></span>KHS</a>
+   <a class="tile" href="#transkrip"><span class="b" data-i="chart"></span>Transkrip</a>
+   <a class="tile" href="#keuangan"><span class="b" data-i="card"></span>Keuangan</a>
+   <a class="tile" href="#profil"><span class="b" data-i="user"></span>Profil</a>
+   <a class="tile" href="#skpi"><span class="b" data-i="fplus"></span>SKPI</a>
+   <a class="tile" href="#skripsi"><span class="b" data-i="book"></span>Skripsi</a>
+   <a class="tile" href="#surat"><span class="b" data-i="doc"></span><span>Surat<span class="sr-tile"></span></span></a>
+   <a class="tile" href="#perpus"><span class="b" data-i="book"></span>Perpus</a>
+   <a class="tile" href="#kalender"><span class="b" data-i="cal"></span>Kalender</a>
+  </div></div>
+ <a href="#registrasi" class="card m-grp" style="display:block;padding:var(--sp-4)"><h2 style="font-size:var(--text-title);font-weight:700;margin:0">Status Her-registrasi</h2><div style="font-size:var(--text-body);color:var(--color-text-secondary);margin-top:var(--sp-1)">Semester Ganjil 2026/2027: Selesai</div></a>
+ <!-- TERTIARY: IPK, SKS, SKPI, kartu ujian (jarak antar tingkat = space-section) -->
+ <div class="card m-sec" style="padding:var(--sp-4);display:flex;gap:var(--sp-3)">
+  <div style="flex:1"><div style="font-size:var(--text-label);color:var(--color-text-secondary)">Indeks Prestasi Kumulatif</div><div style="font-size:var(--text-headline);font-weight:700">3.69</div></div>
+  <div style="flex:1;border-left:1px solid var(--color-border);padding-left:var(--sp-3)"><div style="font-size:var(--text-label);color:var(--color-text-secondary)">SKS Ditempuh</div><div style="font-size:var(--text-headline);font-weight:700">18</div><div style="font-size:var(--text-label);color:var(--color-text-secondary)">T.A 2026/2027 Ganjil</div></div>
+ </div>
+ <div class="card m-grp" style="padding:var(--sp-4)"><h2 style="font-size:var(--text-body);font-weight:700;margin:0">Poin SKPI</h2><div style="font-size:var(--text-label);color:var(--color-text-secondary);margin-bottom:var(--sp-3)">Surat Keterangan Pendamping Ijazah</div>
+  <div style="display:flex;gap:var(--sp-3)">
+   <div style="flex:1;background:var(--tl);border-radius:var(--r-sm);padding:var(--sp-3)"><div style="font-size:var(--text-headline);font-weight:700;color:var(--tlt)" id="skA">30</div><div style="font-size:var(--text-label);font-weight:600;color:var(--tlt)">Disetujui</div></div>
+   <div style="flex:1;background:var(--color-border);border-radius:var(--r-sm);padding:var(--sp-3)"><div style="font-size:var(--text-headline);font-weight:700;color:var(--color-text-primary)" id="skP">20</div><div style="font-size:var(--text-label);font-weight:600;color:var(--color-text-secondary)">Menunggu</div></div>
+  </div></div>
+ <div style="padding:var(--sp-4)"><button class="cta" id="kartu" type="button" style="background:var(--color-surface);color:var(--color-text-brand);border:1px solid var(--color-border)"><span class="ico" data-i="print"></span>Unduh Kartu UAS</button>
+ </div>
+</section>
+
+<section class="view" id="v-bar">
+ <div class="hero bar"><a class="back" id="back" href="#beranda" aria-label="Kembali"><span class="ico" data-i="chev"></span></a><h1 id="ttl" style="margin:0;font-size:var(--text-headline);font-weight:700;padding-left:var(--sp-2)"></h1></div>
+ <div id="body" style="padding:var(--sp-4)"></div>
+</section>
+
+</main>
+<button id="hdfab" type="button" aria-label="Helpdesk PLT" title="Helpdesk PLT" style="position:absolute;right:var(--sp-4);bottom:96px;z-index:5;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid var(--color-border);border-radius:24px;background:var(--color-surface);color:var(--color-text-brand);box-shadow:0 4px 12px rgba(0,0,0,.18);cursor:pointer"><span class="ico" data-i="chat"></span></button>
+<div id="hdsheet" style="position:absolute;inset:0;z-index:20;display:none;align-items:flex-end;background:rgba(0,0,0,.45)"><div role="dialog" aria-modal="true" aria-label="Helpdesk PLT" style="width:100%;max-height:88%;overflow-y:auto;background:var(--color-surface);border-radius:20px 20px 0 0;padding:var(--sp-4);position:relative"><button id="hdx" type="button" aria-label="Tutup" style="position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;color:var(--color-text-secondary);font-size:var(--text-headline);cursor:pointer">&times;</button><div id="hdc"></div></div></div>
+<div id="bksheet" style="position:absolute;inset:0;z-index:20;display:none;align-items:flex-end;background:rgba(0,0,0,.45)"><div role="dialog" aria-modal="true" aria-label="Pratinjau bukti pelunasan" style="width:100%;max-height:92%;overflow-y:auto;background:var(--color-surface);border-radius:20px 20px 0 0;padding:var(--sp-4);position:relative"><button id="bkx" type="button" aria-label="Tutup" style="position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;color:var(--color-text-secondary);font-size:var(--text-headline);cursor:pointer">&times;</button><div id="bkt" style="font-size:var(--text-body);font-weight:700;margin:0 40px var(--sp-3) 0">Pratinjau Bukti Pelunasan</div><div id="bkv" style="border:1px solid var(--color-border);border-radius:var(--r-sm);overflow:hidden"></div><button class="cta" id="bkdl" type="button" style="margin-top:var(--sp-3)">Unduh PDF</button><button class="cta" id="bktutup" type="button" style="margin-top:var(--sp-3);background:var(--color-surface);color:var(--color-text-brand);border:1px solid var(--color-border)">Tutup</button></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav aria-label="Navigasi utama">
+ <a href="#beranda" data-n="beranda"><span class="ico" data-i="home"></span>Beranda</a>
+ <a href="#jadwal" data-n="jadwal"><span class="ico" data-i="cal"></span>Jadwal</a>
+ <a href="#scan" data-n="scan" aria-label="Scan Absen"><span style="width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--color-accent);color:var(--color-on-accent);border:4px solid var(--color-surface);display:flex;align-items:center;justify-content:center" data-i="scan"></span>Scan Absen</a>
+ <a href="#krs" data-n="krs"><span class="ico" data-i="doc"></span>KRS</a>
+ <a href="#lainnya" data-n="lainnya"><span class="ico" data-i="grid"></span>Lainnya</a>
+</nav>
+</div>
+<div id="dsnroot"><div class="hero dh"><div style="font-size:var(--text-label);font-weight:700;letter-spacing:1.4px;color:var(--lime)">SIMITNU DOSEN</div><div id="dttl" style="font-size:var(--text-headline);font-weight:800;margin-top:2px">Beranda</div></div><main><section class="dtab" id="dt-beranda"><span class="dchip">Data contoh</span><div class="card" style="padding:var(--sp-4);margin:var(--sp-3) 0;text-align:left"><div style="font-size:var(--text-label);color:var(--color-text-secondary)">Selamat datang</div><div style="font-size:var(--text-headline);font-weight:800" id="dnama">Husni Hidayat, M.Kom</div><div style="font-size:var(--text-label);color:var(--color-text-secondary);margin-top:2px">NIDN 0612345678 · Dosen Teknologi Informasi</div><div id="dfoto" style="margin-top:var(--sp-3)"></div></div><a class="det" href="#dosen-kelas" style="line-height:normal;margin-bottom:var(--sp-2)">Mulai Kelas dan QR Absen</a><a class="det" href="#dosen-jadwal" style="line-height:normal">Lihat Jadwal Mengajar</a></section><section class="dtab" id="dt-jadwal" style="text-align:left"></section><section class="dtab" id="dt-kelas"><span class="dchip">Contoh untuk uji coba</span><h1>Kode QR Absen</h1><p>Mahasiswa scan lewat menu Scan Absen di SIMITNU Mobile.</p>
+<label style="display:block;margin-top:var(--sp-4);font-size:var(--text-body);color:var(--color-text-secondary);text-align:left">Mata kuliah<select id="dmk"></select></label>
+<button id="dmulai" class="dbtn" type="button">Mulai Kelas Sekarang (uji coba)</button>
+<div id="dbox" aria-live="polite"><p id="dinfo">Belum ada kelas yang berlangsung.</p></div>
+<div id="dnotif" role="status" aria-live="assertive"></div>
+<div id="drekap" aria-live="polite"></div>
+</section><section class="dtab" id="dt-lainnya"><div class="card" style="overflow:hidden;text-align:left"><div class="row">Persetujuan KRS (Dosen Wali)<span class="chip" style="margin-left:auto;background:var(--color-surface-brand);color:var(--color-text-brand)">Contoh</span></div><div class="row">Bimbingan Skripsi<span class="chip" style="margin-left:auto;background:var(--color-surface-brand);color:var(--color-text-brand)">Contoh</span></div></div><button class="cta" id="dout" type="button" style="margin-top:var(--sp-4);background:var(--color-surface);color:var(--color-feedback-error);border:1px solid var(--color-border)">Logout</button></section></main><nav id="dnav" aria-label="Navigasi dosen"><a href="#dosen" data-d="beranda"><span class="ico" data-i="home"></span>Beranda</a><a href="#dosen-jadwal" data-d="jadwal"><span class="ico" data-i="cal"></span>Jadwal</a><a href="#dosen-kelas" data-d="kelas"><span class="ico" data-i="scan"></span>Kelas</a><a href="#dosen-lainnya" data-d="lainnya"><span class="ico" data-i="grid"></span>Lainnya</a></nav></div>
+<script src="js/gambar.js"></script>
+<script src="js/surat.js"></script>
+<script src="js/sandi.js"></script><script src="js/lihat-sandi.js"></script><script src="js/kembali.js"></script><script src="js/foto.js"></script>
+<script src="js/mahasiswa.js"></script>
+<script src="js/dosen.js"></script>
+<script src="js/captcha.js"></script>
+<script src="js/navigasi-login.js"></script>
+<script src="js/bersih-sesi.js"></script>
+<script src="js/ikon-status.js"></script>
+
+<script src="js/efek-ripple.js"></script>
+</body>
+</html>
