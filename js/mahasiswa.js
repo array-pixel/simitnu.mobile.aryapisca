@@ -82,8 +82,8 @@ function kv(t,a){return box(t,a.map(function(r){return '<div style="display:flex
 var VB=false,KT={hp:'0800-0000-0000',em:'arya_brian@.ac.id',al:'Pekalongan & Pemalang'};
 function inp(k,l){return '<label style="display:block;margin-top:var(--sp-2)">'+l+'<input class="kt" data-k="'+k+'" value="'+KT[k].replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" style="width:100%;min-height:44px;margin-top:var(--sp-1);padding:0 var(--sp-3);border:1px solid var(--color-border);border-radius:var(--r-sm);background:var(--color-surface);color:var(--color-text-primary);font:inherit"></label>'}
 
-var KTM={logo:muatGambar('img/logo.png'),foto:muatGambar('img/foto-101260006.jpg'),nama:'Muhammad Arya',nim:'101260006',prodi:'Teknologi Informasi',angk:'2026',exp:'31 Agustus 2030',ttl:'Pekalongan, 1 Januari 2007',jk:'Laki-laki',wali:'Nur Hayati, M.Kom.'};
-(function(){var a=document.getElementById('avb');if(a&&KTM.foto){var i=new Image();i.alt='Foto Muhammad Arya';i.style.cssText='width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block';i.onload=function(){a.textContent='';a.appendChild(i)};i.src=KTM.foto}})();
+var KTM={logo:muatGambar('img/logo.png'),foto:muatGambar('img/foto-101260006.jpg'),nama:'Muhammad Arya Mahardhika',nim:'101260006',prodi:'Teknologi Informasi',angk:'2026',exp:'31 Agustus 2030',ttl:'Pekalongan, 1 Januari 2007',jk:'Laki-laki',wali:'Nur Hayati, M.Kom.'};
+(function(){var a=document.getElementById('avb');if(a&&KTM.foto){var i=new Image();i.alt='Foto Muhammad Arya Mahardhika';i.style.cssText='width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block';i.onload=function(){a.textContent='';a.appendChild(i)};i.src=KTM.foto}})();
 function ktmQR(x,y,n,c){var o='',seed=0,i,j;for(i=0;i<KTM.nim.length;i++)seed=(seed*31+KTM.nim.charCodeAt(i))%2147483647;
 function fd(a,b){return (a<3&&b<3)||(a<3&&b>=n-3)||(a>=n-3&&b<3)}
 for(i=0;i<n;i++)for(j=0;j<n;j++){var on;if(fd(i,j)){on=!(false)}else{seed=(seed*1103515245+12345)%2147483647;on=(seed>>8)%2==0}
@@ -199,7 +199,7 @@ SP.forEach(function(x,i){o+='<div class="card" style="padding:var(--sp-4);margin
 return o}
 var PAY=null,BK2=null,MT='online';
 /* Kode ITS 3 angka (contoh, ganti sesuai kode resmi kampus) + NIM = nomor Virtual Account */
-var KODE_ITS='812',NIM_MHS='101260006',NAMA_MHS='Muhammad Arya';
+var KODE_ITS='812',NIM_MHS='101260006',NAMA_MHS='Muhammad Arya Mahardhika';
 function vaNo(){return KODE_ITS+NIM_MHS}
 function vaFmt(v){return v.replace(/(\d{4})(?=\d)/g,'$1 ')}
 function vaExp(){if(!PAY.exp)PAY.exp=Date.now()+864e5;return new Date(PAY.exp).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(/\./g,':')+' WIB'}
