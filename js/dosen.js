@@ -1,6 +1,6 @@
 (function(){
 var S=null,on=false,sel=document.getElementById('dmk'),seen=null,nt=null,ELM=document.getElementById('drekap');
-var RO=[['101260006','Muhammad Arya Mahardhika'],['101260004','Piscabrian Boeny Saputra'],['101260007','A.Faqih Hudin'],['101260008','Galih Adi Hidayat'],['101260009','Elsa Sugiyanto'],['101260010','Isni Amalia']];RO.sort(function(a,b){return a[0]<b[0]?-1:1});
+var RO=[['101260006','Muhammad Arya'],['101260004','Piscabrian Boeny Saputra'],['101260007','A.Faqih Hudin'],['101260008','Galih Adi Hidayat'],['101260009','Elsa Sugiyanto'],['101260010','Isni Amalia']];RO.sort(function(a,b){return a[0]<b[0]?-1:1});
 function p2(v){return('0'+v).slice(-2)}
 function jamStr(t){return p2(t.getUTCHours())+'.'+p2(t.getUTCMinutes())+'.'+p2(t.getUTCSeconds())}
 function e2(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

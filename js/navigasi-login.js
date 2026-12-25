@@ -22,7 +22,7 @@ $('dout').onclick=logout;
 var D={mahasiswa:['NIM',''],dosen:['NIDN','0612345678']};
 /* Registri akun mahasiswa (prototipe): NIM + data KTM/profil */
 var AKUN={
-'101260006':{nama:'Muhammad Arya Mahardhika',nim:'101260006',prodi:'Teknologi Informasi',angk:'2026',exp:'31 Agustus 2030',ttl:'Pekalongan, 1 Januari 2007',jk:'Laki-laki',wali:'Nur Hayati, M.Kom.',foto:KTM.foto,hp:KT.hp,em:KT.em,al:KT.al},
+'101260006':{nama:'Muhammad Arya',nim:'101260006',prodi:'Teknologi Informasi',angk:'2026',exp:'31 Agustus 2030',ttl:'Pekalongan, 1 Januari 2007',jk:'Laki-laki',wali:'Nur Hayati, M.Kom.',foto:KTM.foto,hp:KT.hp,em:KT.em,al:KT.al},
 '101260004':{nama:'Piscabrian Boeny Saputra',nim:'101260004',prodi:'Teknologi Informasi',angk:'2026',exp:'31 Agustus 2030',ttl:'-',jk:'-',wali:'Nur Hayati, M.Kom.',foto:'',hp:'',em:'',al:''}
 };
 [['101260007','A.Faqih Hudin'],['101260008','Galih Adi Hidayat'],['101260009','Elsa Sugiyanto'],['101260010','Isni Amalia']].forEach(function(x){AKUN[x[0]]={nama:x[1],nim:x[0],prodi:'Teknologi Informasi',angk:'2026',exp:'31 Agustus 2030',ttl:'-',jk:'-',wali:'Nur Hayati, M.Kom.',foto:'',hp:'',em:'',al:''}});
