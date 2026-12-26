@@ -4,8 +4,8 @@ function $(i){return document.getElementById(i)}
 function cls(l){document.body.classList.toggle('lgn',l)}
 function go(h){if(location.hash!==h)location.replace(h)}
 function dm(){if(window.dsnMode)dsnMode()}
-var jd='';JD.forEach(function(d){jd+='<div style="font-size:var(--text-body);font-weight:700;color:var(--color-text-brand);margin:var(--sp-4) 0 var(--sp-2)">'+d[0]+'</div>';d[1].forEach(function(m){jd+='<div class="card" style="padding:var(--sp-4);margin-bottom:var(--sp-2);display:flex;gap:var(--sp-3)"><div style="flex:none;width:52px;font-size:var(--text-body);font-weight:700;line-height:18px">'+m[0]+'<br><span style="color:var(--color-text-secondary);font-weight:400">'+m[1]+'</span></div><div style="flex:1;border-left:1px solid var(--color-border);padding-left:var(--sp-3)"><div style="font-size:var(--text-body);font-weight:600">'+m[2]+'</div><div style="font-size:var(--text-label);color:var(--color-text-secondary);margin-top:2px">'+m[3]+' · '+m[4]+' SKS · Kode: '+m[6]+'</div></div></div>'})});
-$('dt-jadwal').innerHTML='<span class="dchip">Jadwal contoh</span>'+jd;
+function isiJd(){$('dt-jadwal').innerHTML='<span class="dchip">Jadwal contoh</span>'+jadwalMinggu(false)}
+isiJd();addEventListener('hashchange',isiJd);
 window.authGate=function(){
  var h=(location.hash||'').slice(1);
  if(!ROLE){cls(true);if(h!=='login')go('#login');dm();return true}
@@ -56,13 +56,18 @@ $('lgf').onsubmit=function(e){e.preventDefault();if(busy)return;var r=document.q
  if(!id||!$('lpw').value){$('lerr').textContent='Isi '+D[r][0]+' dan kata sandi dulu.';return}
  if(!capCek()){$('lerr').textContent='Kode captcha salah. Masukkan kode yang baru.';return}
  if(r==='mahasiswa'){c=AKUN[id];if(!c){$('lerr').textContent='NIM atau kata sandi salah.';return}}
+ masuk(r,id,c?cocokSandi.bind(null,id,$('lpw').value):null)};
+/* Dipakai oleh login kata sandi dan login biometrik (periksa = null). */
+function masuk(r,id,periksa){
+ if(busy)return;var c=r==='mahasiswa'?AKUN[id]:null;if(r==='mahasiswa'&&!c)return;
  var key=(r==='dosen'?'dsn_':'mhs_')+id;busy=true;$('lerr').textContent='Memeriksa sesi...';
- (c?cocokSandi(id,$('lpw').value):Promise.resolve(true)).then(function(ok){
+ (periksa?periksa():Promise.resolve(true)).then(function(ok){
   if(!ok){busy=false;$('lerr').textContent='NIM atau kata sandi salah.';return}
   return SYNC.kunci.ambil(key,SID,devLbl()).then(function(res){busy=false;
   if(!res.ok){$('lerr').textContent='Akun ini sedang aktif di perangkat lain ('+res.dev+'). Keluar (logout) dulu dari perangkat tersebut, lalu masuk lagi di sini.';return}
   if(KEY&&KEY!==key)SYNC.kunci.lepas(KEY,SID);
   KEY=key;startHB();if(c)pakaiAkun(c);$('lerr').textContent='';ROLE=r;
-  location.hash=r==='dosen'?'#dosen':'#beranda';authGate();if(r==='mahasiswa')route();FOTO.muat(r==='dosen'?'0612345678':id)})}).catch(function(e){busy=false;$('lerr').textContent=(e&&e.kunci)?e.message:'Gagal memeriksa sesi. Coba lagi.'})};
+  location.hash=r==='dosen'?'#dosen':'#beranda';authGate();if(r==='mahasiswa')route();FOTO.muat(r==='dosen'?'0612345678':id);LOGIN.idTerakhir=id;if(window.BIO)BIO.tawarkan()})}).catch(function(e){busy=false;$('lerr').textContent=(e&&e.kunci)?e.message:'Gagal memeriksa sesi. Coba lagi.'})}
+window.LOGIN={masuk:function(r,id){masuk(r,id,null)},idTerakhir:''};
 authGate();
 })();
